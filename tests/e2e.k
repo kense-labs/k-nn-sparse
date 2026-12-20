@@ -11,5 +11,11 @@ fn main() {
     let bad = nn_sparse::train_sparse(w[..], g[..], 0.1, -0.1);
     assert(!bad.ok && bad.rc == 2);
     assert(nn_sparse::sparse_diagnostic(bad.rc) == "invalid learning rate or negative prune threshold");
+
+    let g1 = [0.0];
+    let b1 = nn_sparse::train_sparse(w[..], g1[..], 0.1, 0.1);
+    assert(!b1.ok && b1.rc == 1);
+    assert(nn_sparse::sparse_diagnostic(0) == "ok");
+    assert(nn_sparse::sparse_diagnostic(1) == "invalid or mismatched weight/grad vectors");
     print("E2E OK");
 }
