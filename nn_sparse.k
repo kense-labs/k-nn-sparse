@@ -2,7 +2,7 @@ namespace nn_sparse;
 
 import std;
 import math;
-import .internal.core;
+import .internal.nn_sparse_core;
 
 struct SparseStep {
     ok:       bool    = false,
@@ -30,7 +30,7 @@ fn train_sparse(w: const f64[:], g: const f64[:], lr: f64, prune_thresh: f64) ->
     var nz: i64 = 0;
     for i in 0..n {
         let updated = w[i] - lr * g[i];
-        let pruned = core::apply_prune(updated, prune_thresh);
+        let pruned = nn_sparse_core::apply_prune(updated, prune_thresh);
         out.weights[i] = pruned;
         if abs(pruned) > 0.0 { nz += 1; }
     }

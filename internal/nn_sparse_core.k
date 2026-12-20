@@ -1,4 +1,4 @@
-namespace core;
+namespace nn_sparse_core;
 
 import std;
 import math;
