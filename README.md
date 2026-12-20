@@ -1,6 +1,6 @@
 # k-nn-sparse
 
-K1716 · 稀疏训练算子 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1716 · 稀疏训练算子 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 带幅度剪枝掩码的稀疏梯度训练更新器，对被剪枝权重保持零值并输出稀疏率 ∈ [0, 1]。
 
@@ -11,7 +11,7 @@ K1716 · 稀疏训练算子 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import nn_sparse;`：
 
 ```sh
-k add kense-labs/k-nn-sparse --version "^0.1.0"
+k add kense-labs/k-nn-sparse --version "^0.1.1"
 k lock
 k audit
 ```
