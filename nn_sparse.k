@@ -12,13 +12,13 @@ struct SparseStep {
     weights:  f64[16] = [0.0; 16],
 }
 
-fn sparse_diagnostic(rc: i64) -> const u8[:] {
+inline fn sparse_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid or mismatched weight/grad vectors"; }
     return "invalid learning rate or negative prune threshold";
 }
 
-fn train_sparse(w: const f64[:], g: const f64[:], lr: f64, prune_thresh: f64) -> SparseStep {
+inline fn train_sparse(w: const f64[:], g: const f64[:], lr: f64, prune_thresh: f64) -> SparseStep {
     let n = w.len;
     if n < 1 || n > 16 || g.len != n {
         return SparseStep { ok: false, rc: 1, .. };
